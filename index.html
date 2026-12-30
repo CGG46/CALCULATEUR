@@ -70,7 +70,7 @@ n2:['Panneaux supplémentaires (nombre)','Extra panels (quantity)','Paneles adic
 w2:['Puissance d’un panneau supplémentaire (Wc, 50 à 220)','Power of one extra panel (Wp, 50 to 220)','Potencia de un panel adicional (Wp, 50 a 220)'],
 voc2:['Tension à vide d’un panneau supplémentaire (V)','Open-circuit voltage of one extra panel (V)','Tensión en vacío de un panel adicional (V)'],
 pan2:['Panneaux supplémentaires','Extra panels','Paneles adicionales'],wir2:['Deuxième MPPT','Second MPPT','Segundo MPPT'],
-nv2:['Voc trop élevé pour le deuxième MPPT 100 V.','Voc too high for the second 100 V MPPT.','Voc demasiado alto para el segundo MPPT de 100 V.'],
+nv2:['Voc trop élevé pour le deuxième MPPT 150 V.','Voc too high for the second 150 V MPPT.','Voc demasiado alto para el segundo MPPT de 150 V.'],
 fuse2:['Deuxième champ : un fusible par branche en parallèle.','Second array: one fuse per parallel string.','Segundo campo: un fusible por rama en paralelo.'],
 tot:['Puissance solaire totale','Total solar power','Potencia solar total'],
 n1:['Nombre de panneaux principaux','Number of main panels','Número de paneles principales'],ser:['en série','in series','en serie'],
@@ -145,7 +145,8 @@ const fx=+$('dcmx').value,dm=fx||40,len=v('dclen')||5;
 if(N&&wh){dca=fx||up(Math.min(wh*N*.5/(13.8*h),(sel||bah)*(eff>.6?.5:.2)),[20,30,40]);dcwh=Math.min(dca*13.8*h/N,wh*.5);}
 const sun=v('sun')||.5,need=(wh-dcwh)/(sun*.7),wp=v('wp')||450,voc=v('voc')||40;
 const n2=v('n2'),w2=Math.min(220,Math.max(50,v('w2')||50)),vo2=v('voc2')||22,P2=n2*w2,U=['Wc','Wp','Wp'][L];$('w2').value=w2;
-let s2=0;for(let i=n2;i>0;i--)if(n2%i==0&&i*vo2<=90&&i*vo2*1.15<100){s2=i;break}
+let s2=0;for(let i=Math.min(3,n2);i>0;i--)if(n2%i==0&&i*vo2<=135&&i*vo2*1.15<150){s2=i;break}
+const m2=s2*vo2<=90&&s2*vo2*1.15<100?100:150;
 let n=Math.ceil(Math.max(0,need-(s2?P2:0))/wp);if(n>9)notes.push(t('over'));n=up(n,[2,3,4,6,8,9]);if(!wh)n=0;
 if(+$('n1').value){n=+$('n1').value;if(n*wp+(s2?P2:0)<need)notes.push(t('few')+' '+Math.ceil(need)+' '+U+'.');}
 const cold=voc*1.15,opts=[];
@@ -159,7 +160,7 @@ const day=(n*wp+(s2?P2:0))*sun*.7,used=Math.min(wh*bdays,(sel||bah)*12.8*eff),re
 const r=[['cons',`${Math.round(wh)} Wh`],['need',`${Math.ceil(need)} ${U}`],['pan',n?`${n} × ${wp} ${U} = ${n*wp} ${U}`:'0'],
 ['wir',opts.length?opts.map(o=>`${o.txt}<br><small>Voc ${o.s} × ${voc} = ${Math.round(o.v)} V · ${t('iin')} ${(n*wp/(o.s*voc*.83)).toFixed(1)} A · ${t('iout')} ${(n*wp/14).toFixed(1)} A</small>`).join('<br>'):'–'],
 ['pan2',n2?`${n2} × ${w2} ${U} = ${P2} ${U}`:t('none')],
-['wir2',s2?`${s2}S${n2/s2}P (${n2/s2} × ${s2} ${t('ser')}) · MPPT 100/${up(P2/14,[10,15,20,30,50,60,70])}<br><small>Voc ${s2} × ${vo2} = ${Math.round(s2*vo2)} V · ${t('iin')} ${(P2/(s2*vo2*.83)).toFixed(1)} A · ${t('iout')} ${(P2/14).toFixed(1)} A</small>`:'–'],
+['wir2',s2?`${s2}S${n2/s2}P (${n2/s2} × ${s2} ${t('ser')}) · MPPT ${m2}/${up(P2/14,m2==100?[10,15,20,30,50]:[35,45,60,70])}<br><small>Voc ${s2} × ${vo2} = ${Math.round(s2*vo2)} V · ${t('iin')} ${(P2/(s2*vo2*.83)).toFixed(1)} A · ${t('iout')} ${(P2/14).toFixed(1)} A</small>`:'–'],
 ['tot',`${n*wp+(s2?P2:0)} ${U}`],
 ['prod',`${Math.round(day)} Wh/j${wh?' ('+Math.round(day/wh*100)+' %)':''}`],['rech',rec],
 ['dc',dca?`${dca} A (≈ ${Math.round(dcwh)} Wh/j)`:t('none')],['bat',sel?`${sel} Ah<br><small>${sel>=bneed?t('capok'):'<span class="bad">'+t('capko')+' '+bah+' Ah</span>'}</small>`:wh?`${bah} Ah`:'–'],['dccab',dca?(()=>{const q=Math.max(.0175*2*len*dca*1.2/.36,{20:6,30:10,40:16,50:25,60:25,80:35,100:50}[dca]),mm=[6,10,16,25,35,50,70,95,120].find(x=>x>=q);return mm?`${mm} mm²<br><small>${t('fus')} ${({20:40,30:50,40:60,50:80,60:100,80:125,100:150})[dca]} A · ${len} m</small>`:`<span class="bad">${t('toolong')}</span>`})():'–'],
