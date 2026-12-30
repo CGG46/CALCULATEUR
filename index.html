@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8">
+<html lang="fr"><head><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#000000">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Calculateur solaire camping-car – Créations GECO</title>
-<meta name="claude:search" content="Calculateur gratuit de dimensionnement électrique pour camping-car, en français, anglais et espagnol : panneaux solaires, MPPT, chargeur DC-DC, batterie, convertisseur et surface de toit. Fond noir. Créé par Gérard Couderc, Créations GECO.">
+<meta name="claude:search" content="Calculateur gratuit de dimensionnement électrique pour camping-car, en français, anglais et espagnol : panneaux solaires, MPPT, chargeur DC-DC, batterie, convertisseur. Fond noir. Créé par Gérard Couderc, Créations GECO.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#000;--card:#121212;--tx:#f4f4f4;--mu:#a8a8a8;--a:#bfae7a;--g:#6fdc4a;--w:#ff4d4d;--l:#333;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -17,7 +17,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--g)}button{cursor:
 .grid.one{grid-template-columns:1fr}h3{font-size:1rem;margin:16px 0 8px;color:var(--a)}
 label.f{display:flex;flex-direction:column;justify-content:space-between;gap:3px;color:var(--mu);font-size:.9rem}
 .ap{background:var(--card);border-radius:8px;padding:8px;margin:6px 0;display:grid;grid-template-columns:20px minmax(0,1fr) 62px 70px;gap:6px;align-items:center}
-.ap b{font-weight:600;font-size:.95rem;overflow-wrap:anywhere}.ap>input[type=number],.ap select{width:100%;padding:6px 4px}.ap .l2{grid-column:2/-1;display:flex;gap:8px;align-items:center}.ap .l2 input[type=number]{width:74px}.ap small{color:var(--mu)}
+.ap b{font-weight:600;font-size:.95rem;overflow-wrap:anywhere}.ap>input[type=number],.ap select{width:100%;padding:6px 4px}.ap .l2{grid-column:2/-1;display:flex;gap:8px;align-items:center}.ap .l2 input[type=number]{width:74px}.ap small{color:var(--mu)}.ap input[type=text]{width:100%;min-width:0;padding:6px}
 .res{background:var(--card);border:2px solid var(--a);border-radius:10px;padding:4px 14px}
 .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--l)}.row:last-child{border:0}
 .row span{color:var(--mu)}.row strong{text-align:right;font-size:1.1rem}
@@ -50,10 +50,7 @@ footer{text-align:center;color:var(--mu);margin-top:28px;border-top:1px solid va
 </div><h3 data-t="g2"></h3><div class="grid one"><label class="f"><span data-t="n2"></span><select id="n2"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
 <label class="f"><span data-t="w2"></span><input id="w2" type="number" min="50" max="220" step="5" value="50"></label>
 <label class="f"><span data-t="voc2"></span><input id="voc2" type="number" value="22" min="10" step="0.1"></label>
-</div><h3 data-t="g3"></h3><div class="grid"><label class="f"><span data-t="pl"></span><input id="pl" type="number" value="1.05" step="0.01"></label>
-<label class="f"><span data-t="pw"></span><input id="pw" type="number" value="0.54" step="0.01"></label>
-<label class="f"><span data-t="rl"></span><input id="rl" type="number" value="4" step="0.1"></label>
-<label class="f"><span data-t="rw"></span><input id="rw" type="number" value="2" step="0.1"></label></div>
+</div>
 <h2 data-t="result"></h2><div class="res" id="res" aria-live="polite"></div><div id="notes"></div>
 <footer><p data-t="by"></p><p><a href="https://www.youtube.com/@creationsgeco" target="_blank" rel="noopener">youtube.com/@creationsgeco</a></p><p data-t="legal"></p></footer>
 </main><script>
@@ -83,7 +80,7 @@ prod:['Production solaire (ville et saison)','Solar production (city and season)
 rech:['Recharge de la batterie au soleil','Solar battery recharge','Recarga solar de la batería'],norec:['Impossible avec le solaire seul','Not possible on solar alone','Imposible solo con solar'],
 cab:['Câble batterie → convertisseur','Battery → inverter cable','Cable batería → inversor'],fus:['Fusible','Fuse','Fusible'],
 len:['0,60 m maximum (aller), cuivre, sur + et −','0.60 m maximum (one way), copper, both + and −','0,60 m máximo (ida), cobre, en + y −'],
-g1:['Panneaux principaux','Main panels','Paneles principales'],g2:['Panneaux supplémentaires','Extra panels','Paneles adicionales'],g3:['Dimensions et toit','Sizes and roof','Medidas y techo'],
+g1:['Panneaux principaux','Main panels','Paneles principales'],g2:['Panneaux supplémentaires','Extra panels','Paneles adicionales'],
 iin:['entrée panneaux ≈','panel input ≈','entrada paneles ≈'],iout:['charge batterie ≈','battery charge ≈','carga batería ≈'],
 dcm:['Capacité du DC-DC','DC-DC capacity','Capacidad del DC-DC'],dcauto:['Automatique (40 A max)','Automatic (40 A max)','Automático (40 A máx.)'],
 dcsec:['Chargeur DC-DC (porteur → cellule)','DC-DC charger (vehicle → leisure battery)','Cargador DC-DC (motor → habitáculo)'],
@@ -92,26 +89,27 @@ dcl:['Longueur de câble entre batterie porteur et cellule (m, aller)','Cable le
 dccab:['Câble du DC-DC','DC-DC cable','Cable del DC-DC'],toolong:['Câble trop long : section supérieure à 120 mm²','Cable too long: over 120 mm² needed','Cable demasiado largo: más de 120 mm²'],
 dchi:['DC-DC au-delà de 40 A : adaptez les câbles et les fusibles, et vérifiez que l’alternateur et la batterie le supportent.','DC-DC above 40 A: size cables and fuses accordingly and check the alternator and battery can take it.','DC-DC de más de 40 A: adapte cables y fusibles y compruebe que el alternador y la batería lo soportan.'],
 sun:['Heures de plein soleil','Peak sun hours','Horas de sol pico'],max:['Maximum d’appareils en hiver','Max appliances in winter','Máximo de aparatos en invierno'],
+namep:['Nom de l’appareil','Appliance name','Nombre del aparato'],
 add:['Ajouter un appareil','Add an appliance','Añadir un aparato'],custom:['Autre appareil','Other appliance','Otro aparato'],
 travel:['Déplacements et batterie','Travel and battery','Desplazamientos y batería'],
 move:['Je roule tous les','I drive every','Conduzco cada'],never:['Jamais (sédentaire)','Never (stationary)','Nunca (sedentario)'],d:['jours','days','días'],
 drive:['Heures de route à chaque fois','Driving hours each time','Horas de conducción cada vez'],
 auto:['Jours d’autonomie sans recharge','Days without charging','Días de autonomía sin carga'],batt:['Type de batterie','Battery type','Tipo de batería'],
 simul:['Deux gros appareils en même temps','Two big appliances at once','Dos aparatos grandes a la vez'],
-panel:['Panneaux et toit','Panels and roof','Paneles y techo'],
+panel:['Panneaux','Panels','Paneles'],
 voc40:['Panneaux d’environ 40 V minimum de tension à vide (Voc).','Panels with about 40 V minimum open-circuit voltage (Voc).','Paneles de unos 40 V mínimo de tensión en vacío (Voc).'],
 wp:['Puissance d’un panneau (Wc)','Panel power (Wp)','Potencia del panel (Wp)'],voc:['Voc du panneau (V)','Panel Voc (V)','Voc del panel (V)'],
-pl:['Longueur du panneau (m)','Panel length (m)','Largo del panel (m)'],pw:['Largeur du panneau (m)','Panel width (m)','Ancho del panel (m)'],
-rl:['Longueur libre du toit (m)','Free roof length (m)','Largo libre del techo (m)'],rw:['Largeur libre du toit (m)','Free roof width (m)','Ancho libre del techo (m)'],
+
+
 result:['Matériel conseillé','Recommended equipment','Equipo recomendado'],
 cons:['Consommation par jour','Daily consumption','Consumo diario'],need:['Solaire nécessaire','Solar needed','Solar necesario'],
 pan:['Panneaux','Panels','Paneles'],wir:['Câblage (série × parallèle)','Wiring (series × parallel)','Conexión (serie × paralelo)'],
 dc:['Chargeur DC-DC','DC-DC charger','Cargador DC-DC'],none:['Aucun','None','Ninguno'],bat:['Batterie 12 V','12 V battery','Batería 12 V'],inv:['Convertisseur 230 V','230 V inverter','Inversor 230 V'],
-roof:['Surface des panneaux','Panel area','Superficie de paneles'],fit:['Panneaux possibles sur le toit','Panels that fit the roof','Paneles que caben en el techo'],
+
 ws:['série','series','serie'],
-nroof:['Le toit est trop petit : réduisez la consommation, roulez plus souvent ou ajoutez un panneau portable.','The roof is too small: use less, drive more often or add a portable panel.','El techo es pequeño: reduzca el consumo, conduzca más o añada un panel portátil.'],
-okroof:['Les panneaux tiennent sur le toit (à vérifier avec les lanterneaux).','The panels fit on the roof (check roof vents).','Los paneles caben en el techo (revise las claraboyas).'],
-n900:['900 Wc ou plus : mesurez précisément la surface libre du toit et le poids.','900 Wp or more: measure free roof area and weight carefully.','900 Wp o más: mida bien la superficie libre del techo y el peso.'],
+
+
+
 over:['Besoin supérieur à 9 panneaux : la consommation est trop élevée pour le solaire seul.','More than 9 panels needed: consumption is too high for solar alone.','Se necesitan más de 9 paneles: el consumo es demasiado alto solo para solar.'],
 nv:['Aucun câblage possible entre 80 et 135 V à vide : vérifiez le Voc.','No wiring possible between 80 and 135 V open-circuit: check Voc.','Ninguna conexión posible entre 80 y 135 V en vacío: revise el Voc.'],
 low:['Voc inférieur à 40 V : choisissez un autre panneau.','Voc below 40 V: choose another panel.','Voc inferior a 40 V: elija otro panel.'],
@@ -133,7 +131,7 @@ $('days').innerHTML=`<option value="0">${t('never')}</option>`+[1,2,3,4,5,6].map
 list();}
 function list(){
 const full=winter()&&count()>=+$('max').value;$('maxbox').style.display=winter()?'':'none';
-$('list').innerHTML=A.map((a,i)=>`<div class="ap"><input type="checkbox" data-i="${i}" data-k="on" ${a.on?'checked':''} ${full&&!a.on?'disabled':''} aria-label="${a.n[L]}"><b>${a.n[L]}</b><input type="number" min="0" data-i="${i}" data-k="t" value="${+(a.t/a.u).toFixed(2)}" aria-label="h/min"><select data-i="${i}" data-k="u"><option value="1" ${a.u==1?'selected':''}>min</option><option value="60" ${a.u==60?'selected':''}>h</option></select><div class="l2"><input type="number" min="0" data-i="${i}" data-k="w" value="${a.w}" aria-label="W"><small>W</small><label><input type="checkbox" data-i="${i}" data-k="ac" ${a.ac?'checked':''}> <small>230 V</small></label></div></div>`).join('');
+$('list').innerHTML=A.map((a,i)=>`<div class="ap"><input type="checkbox" data-i="${i}" data-k="on" ${a.on?'checked':''} ${full&&!a.on?'disabled':''} aria-label="${a.c?t('namep'):a.n[L]}">${a.c?`<input type="text" data-i="${i}" data-k="name" value="${a.n[0].replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}" placeholder="${t('namep')}" aria-label="${t('namep')}">`:`<b>${a.n[L]}</b>`}<input type="number" min="0" data-i="${i}" data-k="t" value="${+(a.t/a.u).toFixed(2)}" aria-label="h/min"><select data-i="${i}" data-k="u"><option value="1" ${a.u==1?'selected':''}>min</option><option value="60" ${a.u==60?'selected':''}>h</option></select><div class="l2"><input type="number" min="0" data-i="${i}" data-k="w" value="${a.w}" aria-label="W"><small>W</small><label><input type="checkbox" data-i="${i}" data-k="ac" ${a.ac?'checked':''}> <small>230 V</small></label></div></div>`).join('');
 calc();}
 function calc(){
 const v=id=>Math.max(0,+$(id).value||0),on=A.filter(a=>a.on),notes=[];
@@ -157,8 +155,6 @@ const amp=n*wp/14,k=Math.ceil(amp/100)||1;opts.push({s,p,max,txt:`${s}S${p}P (${
 opts.sort((a,b)=>(a.s==2?0:a.s==3?1:2)-(b.s==2?0:b.s==3?1:2));
 const ac=on.filter(a=>a.ac).map(a=>a.w).sort((a,b)=>b-a);
 const peak=(ac[0]||0)+($('simul').checked?ac[1]||0:0),inv=peak?(peak>2000?2500:up(peak*1.2,[600,1000,1500,2000])):0;
-const pl=v('pl')||1.76,pw=v('pw')||1.13,rl=v('rl'),rw=v('rw');
-const fit=Math.max(Math.floor(rl/pl)*Math.floor(rw/pw),Math.floor(rl/pw)*Math.floor(rw/pl));
 const day=(n*wp+(s2?P2:0))*sun*.7,used=Math.min(wh*bdays,(sel||bah)*12.8*eff),rec=!wh?'–':day>wh?(used/(day-wh)).toFixed(1)+' '+t('d'):`<span class="bad">${t('norec')}</span>`;
 const r=[['cons',`${Math.round(wh)} Wh`],['need',`${Math.ceil(need)} ${U}`],['pan',n?`${n} × ${wp} ${U} = ${n*wp} ${U}`:'0'],
 ['wir',opts.length?opts.map(o=>`${o.txt}<br><small>Voc ${o.s} × ${voc} = ${Math.round(o.v)} V · ${t('iin')} ${(n*wp/(o.s*voc*.83)).toFixed(1)} A · ${t('iout')} ${(n*wp/14).toFixed(1)} A</small>`).join('<br>'):'–'],
@@ -168,14 +164,13 @@ const r=[['cons',`${Math.round(wh)} Wh`],['need',`${Math.ceil(need)} ${U}`],['pa
 ['prod',`${Math.round(day)} Wh/j${wh?' ('+Math.round(day/wh*100)+' %)':''}`],['rech',rec],
 ['dc',dca?`${dca} A (≈ ${Math.round(dcwh)} Wh/j)`:t('none')],['bat',sel?`${sel} Ah<br><small>${sel>=bneed?t('capok'):'<span class="bad">'+t('capko')+' '+bah+' Ah</span>'}</small>`:wh?`${bah} Ah`:'–'],['dccab',dca?(()=>{const q=Math.max(.0175*2*len*dca*1.2/.36,{20:6,30:10,40:16,50:25,60:25,80:35,100:50}[dca]),mm=[6,10,16,25,35,50,70,95,120].find(x=>x>=q);return mm?`${mm} mm²<br><small>${t('fus')} ${({20:40,30:50,40:60,50:80,60:100,80:125,100:150})[dca]} A · ${len} m</small>`:`<span class="bad">${t('toolong')}</span>`})():'–'],
 ['inv',inv?`${inv} W`:t('none')],
-['cab',inv?`${({600:16,1000:35,1500:50,2000:70,2500:95})[inv]} mm²<br><small>${t('fus')} ${({600:80,1000:125,1500:200,2000:250,2500:300})[inv]} A · ${t('len')}</small>`:'–'],
-['fit',n>fit?`<span class="bad">${fit}</span>`:fit]];
+['cab',inv?`${({600:16,1000:35,1500:50,2000:70,2500:95})[inv]} mm²<br><small>${t('fus')} ${({600:80,1000:125,1500:200,2000:250,2500:300})[inv]} A · ${t('len')}</small>`:'–']];
 $('res').innerHTML=r.map(x=>`<div class="row"><span>${t(x[0])}</span><strong>${x[1]}</strong></div>`).join('');
 if(n&&!opts.length)notes.push(t('nv'));if(voc<40)notes.push(t('low'));
 if(winter()&&count()>=v('max'))notes.push(t('lim'));
 if(n2&&!s2)notes.push(t('nv2'));
 if(n2/s2>2)notes.push(t('fuse2'));
-if(n*wp+P2>=900)notes.push(t('n900'));
+
 if(N&&wh&&wh*N*.5/(13.8*h)>dm)notes.push(t('dcmax').replace('#',dm)+' '+(Math.ceil(wh*N*.5/(13.8*dm)*2)/2)+' h.');
 if(dca>40)notes.push(t('dchi'));
 if(dca>(sel||bah)*(eff>.6?.5:.2))notes.push(t('dcbat'));
@@ -184,10 +179,10 @@ if(dca>(sel||bah)*(eff>.6?.5:.2))notes.push(t('dcbat'));
  const co=+$('coef').value,ib=Math.round(peak/(12*.88)),ah=sel||bah;
  if(wh&&peak&&co*ah<ib)notes.push(`${t('cbad')} ${ib} A > ${Math.round(co*ah)} A. ${t('cmin')} ${Math.ceil(ib/co/10)*10} Ah.`);
  if(inv>=1500)notes.push(`${t('big')} ${Math.round(inv/11.5)} A.`);
-if(n>fit)notes.push(t('nroof'));
-$('notes').innerHTML=notes.map(x=>`<p class="note${['big','n900','fuse2'].some(k=>x.startsWith(t(k)))?' info':''}">${x}</p>`).join('')+(n&&n<=fit?`<p class="note ok">${t('okroof')}</p>`:'');}
+$('notes').innerHTML=notes.map(x=>`<p class="note${['big','fuse2'].some(k=>x.startsWith(t(k)))?' info':''}">${x}</p>`).join('');}
 function trim(){if(!winter())return;let c=0;A.forEach(a=>{if(a.on&&++c>+$('max').value)a.on=0});}
 $('list').addEventListener('change',e=>{const d=e.target.dataset,a=A[d.i];if(!a)return;
+if(d.k==='name'){const x=e.target.value;a.n=[x,x,x];return;}
 if(d.k==='on'||d.k==='ac')a[d.k]=e.target.checked?1:0;
 else if(d.k==='u')a.u=+e.target.value;
 else if(d.k==='t')a.t=Math.min(1440,Math.max(0,+e.target.value*a.u));
@@ -197,7 +192,7 @@ if(e.id==='season'||e.id==='city')setSun();
 if(e.id==='season'||e.id==='max'){trim();list();}else calc();}));
 document.querySelectorAll('[data-step]').forEach(b=>b.onclick=e=>{e.preventDefault();const x=$(b.dataset.step),d=+b.dataset.d;if(x.options)x.selectedIndex=Math.min(x.options.length-1,Math.max(0,x.selectedIndex+d));else x.value=Math.max(.5,(+x.value||0)+d*.5);calc();});
 $('lang').onchange=e=>{L=+e.target.value;ui();};
-$('add').onclick=()=>{A.push({n:T.custom,w:100,t:60,u:60,ac:0,on:winter()&&count()>=+$('max').value?0:1});list();};
+$('add').onclick=()=>{A.push({c:1,n:['','',''],w:100,t:60,u:60,ac:0,on:winter()&&count()>=+$('max').value?0:1});list();$('list').lastElementChild.querySelector('[data-k=name]').focus();};
 // ville, puis heures de plein soleil à plat : été, mi-saison, hiver (moyennes approchées)
 const C=[['Lille',4.9,2.9,.8],['Paris',5.2,3.1,.9],['Brest',5,3,1],['Strasbourg',5.3,3.1,1],['Nantes',5.5,3.3,1.2],['Lyon',5.8,3.5,1.2],['Bordeaux',5.6,3.5,1.4],['Toulouse',5.9,3.6,1.5],['Montpellier',6.5,4,1.7],['Marseille',6.8,4.2,1.8],['Nice',6.6,4.1,1.8],['Ajaccio',6.8,4.3,1.9],['London',4.9,2.8,.8],['Barcelona',6.4,4.2,2],['Madrid',7,4.4,2],['Valencia',6.7,4.5,2.3],['Sevilla',7.2,4.9,2.6],['Lisboa',7,4.6,2.1],['Agadir',6.5,5.2,3.4],['Marrakech',6.9,5.2,3.2]];
 $('city').innerHTML=C.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');$('city').value=8;
@@ -207,4 +202,4 @@ function fsText(){$('fs').textContent=FS[document.fullscreenElement?1:0][L]}
 $('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent=FS[2][L]}};
 document.addEventListener('fullscreenchange',fsText);$('lang').addEventListener('change',fsText);fsText();
 ui();setSun();calc();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
